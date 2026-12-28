@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
     <footer className="footer">
-      <p>© 2026 Ma Boutique</p>
+      <p>© 1937 My Boutique</p>
     </footer>
   );
 };
