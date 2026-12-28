@@ -1,19 +1,80 @@
+import { useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Section from "./components/Section";
 import ProductList from "./components/ProductList";
-import produits from "./data/produit";
+import Panier from "./components/Panier";
+import CategoryFilter from "./components/CategoryFilter";
+import products, { categories } from "./data/produit";
 import "./App.css";
 
 const App = () => {
+  const [produitsDansPanier, setProduitsDansPanier] = useState([]);
+  const [favoris, setFavoris] = useState([]);
+  const [categorieActive, setCategorieActive] = useState("Tous");
+
+  const ajouterAuPanier = (idProduit) => {
+    if (produitsDansPanier.includes(idProduit)) {
+      return;
+    }
+
+    setProduitsDansPanier([...produitsDansPanier, idProduit]);
+  };
+
+  const supprimerDuPanier = (idProduit) => {
+    const nouveauPanier = produitsDansPanier.filter((id) => id !== idProduit);
+    setProduitsDansPanier(nouveauPanier);
+  };
+
+  const basculerFavori = (productId) => {
+    if (favoris.includes(productId)) {
+      const nouveauxFavoris = favoris.filter((id) => id !== productId);
+      setFavoris(nouveauxFavoris);
+      return;
+    }
+
+    setFavoris([...favoris, productId]);
+  };
+
+  let produitsAffiches = products;
+
+  if (categorieActive !== "Tous") {
+    produitsAffiches = products.filter(
+      (produit) => produit.category === categorieActive,
+    );
+  }
+
+  const produitsDuPanier = products.filter((produit) =>
+    produitsDansPanier.includes(produit.id),
+  );
+
   return (
     <div className="app">
-      <Header />
-      <main>
-        <Section titre="Nos produits">
-          <ProductList produits={produits} />
+      <Header panierCount={produitsDansPanier.length} />
+      <div>
+        <Section titre="Categories">
+          <CategoryFilter
+            categories={categories}
+            categorieActive={categorieActive}
+            onSelect={setCategorieActive}
+          />
         </Section>
-      </main>
+        <Section titre="Nos produits">
+          <ProductList
+            products={produitsAffiches}
+            produitsDansPanier={produitsDansPanier}
+            favoris={favoris}
+            onAjouterAuPanier={ajouterAuPanier}
+            onBasculerFavori={basculerFavori}
+          />
+        </Section>
+        <Section titre="Mon panier">
+          <Panier
+            produits={produitsDuPanier}
+            onSupprimer={supprimerDuPanier}
+          />
+        </Section>
+      </div>
       <Footer />
     </div>
   );

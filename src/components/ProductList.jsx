@@ -1,22 +1,29 @@
 import ProductCard from "./ProductCard";
 
-const ProductList = ({ produits }) => {
-  if (produits.length === 0) {
-    return <p className="empty">Aucun produit</p>;
-  }
-
+const ProductList = ({
+  products,
+  produitsDansPanier,
+  favoris,
+  onAjouterAuPanier,
+  onBasculerFavori,
+}) => {
   return (
     <div className="product-list">
-      {produits.map((produit) => (
-        <ProductCard
-          key={produit.id}
-          title={produit.title}
-          price={produit.price}
-          thumbnail={produit.thumbnail}
-          discountPercentage={produit.discountPercentage}
-          stock={produit.stock}
-        />
-      ))}
+      {products.map((produit) => {
+        const estDansPanier = produitsDansPanier.includes(produit.id);
+        const estFavori = favoris.includes(produit.id);
+
+        return (
+          <ProductCard
+            key={produit.id}
+            produit={produit}
+            estDansPanier={estDansPanier}
+            estFavori={estFavori}
+            onBasculerFavori={() => onBasculerFavori(produit.id)}
+            onAjouterAuPanier={() => onAjouterAuPanier(produit.id)}
+          />
+        );
+      })}
     </div>
   );
 };
