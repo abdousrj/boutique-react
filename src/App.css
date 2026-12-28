@@ -53,6 +53,28 @@ main {
   gap: 20px;
 }
 
+.category-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-filter__button {
+  padding: 7px 12px;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #2563eb;
+  cursor: pointer;
+  text-transform: lowercase;
+}
+
+.category-filter__button--active {
+  background: #2563eb;
+  color: #fff;
+}
+
 .card {
   position: relative;
   width: 200px;
@@ -96,6 +118,28 @@ main {
   background: #1d4ed8;
 }
 
+.card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.card__favorite {
+  border: 0;
+  background: transparent;
+  color: #dc2626;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card__favorite--active {
+  color: #dc2626;
+}
+
 /* Badges */
 .card__badges {
   display: flex;
@@ -124,6 +168,49 @@ main {
   padding: 40px 0;
   font-size: 18px;
   color: #6b7280;
+}
+
+/* Panier */
+.cart {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 24px 16px;
+  width: 100%;
+}
+
+.cart__empty {
+  text-align: center;
+  color: #6b7280;
+}
+
+.cart__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cart__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart__remove {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: #dc2626;
+  color: white;
+  cursor: pointer;
+}
+
+.cart__total {
+  text-align: right;
+  font-weight: bold;
+  font-size: 18px;
 }
 
 /* Pied de page */
