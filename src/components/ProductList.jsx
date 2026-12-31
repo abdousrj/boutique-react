@@ -7,6 +7,10 @@ const ProductList = ({
   onAjouterAuPanier,
   onBasculerFavori,
 }) => {
+  if (products.length === 0) {
+    return <p>Aucun produit trouvé.</p>;
+  }
+
   return (
     <div className="product-list">
       {products.map((produit) => {

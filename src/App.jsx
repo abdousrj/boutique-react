@@ -5,6 +5,7 @@ import Section from "./components/Section";
 import ProductList from "./components/ProductList";
 import Panier from "./components/Panier";
 import CategoryFilter from "./components/CategoryFilter";
+import BarreRecherche from "./components/BarreRecherche";
 import products, { categories } from "./data/produit";
 import "./App.css";
 
@@ -12,6 +13,7 @@ const App = () => {
   const [produitsDansPanier, setProduitsDansPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
   const [categorieActive, setCategorieActive] = useState("Tous");
+  const [Recherche, setRecherche] = useState("");
 
   const ajouterAuPanier = (idProduit) => {
     if (produitsDansPanier.includes(idProduit)) {
@@ -44,6 +46,10 @@ const App = () => {
     );
   }
 
+  produitsAffiches = produitsAffiches.filter((produit) =>
+    produit.title.toLowerCase().includes(Recherche.toLowerCase()),
+  );
+
   const produitsDuPanier = products.filter((produit) =>
     produitsDansPanier.includes(produit.id),
   );
@@ -51,6 +57,7 @@ const App = () => {
   return (
     <div className="app">
       <Header panierCount={produitsDansPanier.length} />
+
       <div>
         <Section titre="Categories">
           <CategoryFilter
@@ -59,7 +66,13 @@ const App = () => {
             onSelect={setCategorieActive}
           />
         </Section>
+
         <Section titre="Nos produits">
+          <BarreRecherche
+            termeRecherche={Recherche}
+            onChange={setRecherche}
+          />
+
           <ProductList
             products={produitsAffiches}
             produitsDansPanier={produitsDansPanier}
@@ -68,6 +81,7 @@ const App = () => {
             onBasculerFavori={basculerFavori}
           />
         </Section>
+
         <Section titre="Mon panier">
           <Panier
             produits={produitsDuPanier}
@@ -75,6 +89,7 @@ const App = () => {
           />
         </Section>
       </div>
+
       <Footer />
     </div>
   );
