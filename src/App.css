@@ -239,3 +239,41 @@ main {
   border-color: #555;
   outline: 2px solid #ddd;
 }
+.contact-form,
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  margin: 16px auto;
+}
+
+.contact-form input,
+.contact-form textarea,
+.order-form input,
+.order-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact-form button,
+.order-form button {
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.form-confirmation,
+.order-confirmation {
+  color: green;
+  text-align: center;
+}
