@@ -8,19 +8,22 @@ import CategoryFilter from "./components/CategoryFilter";
 import BarreRecherche from "./components/BarreRecherche";
 import products, { categories } from "./data/produit";
 import FormulaireContact from "./components/FormulaireContact";
+import FormulaireCommande from "./components/FormulaireCommande";
 import "./App.css";
+
 
 const App = () => {
   const [produitsDansPanier, setProduitsDansPanier] = useState([]);
   const [favoris, setFavoris] = useState([]);
   const [categorieActive, setCategorieActive] = useState("Tous");
   const [Recherche, setRecherche] = useState("");
+  const [nomCommandeConfirmee, setNomCommandeConfirmee] = useState("");
 
   const ajouterAuPanier = (idProduit) => {
     if (produitsDansPanier.includes(idProduit)) {
       return;
     }
-
+setNomCommandeConfirmee("");
     setProduitsDansPanier([...produitsDansPanier, idProduit]);
   };
 
@@ -54,7 +57,10 @@ const App = () => {
   const produitsDuPanier = products.filter((produit) =>
     produitsDansPanier.includes(produit.id),
   );
-
+const confirmerCommande = (nomClient) => {
+  setProduitsDansPanier([]);
+  setNomCommandeConfirmee(nomClient);
+};
   return (
     <div className="app">
       <Header panierCount={produitsDansPanier.length} />
@@ -87,6 +93,11 @@ const App = () => {
           <Panier
             produits={produitsDuPanier}
             onSupprimer={supprimerDuPanier}
+          />
+          <FormulaireCommande
+            produits={produitsDuPanier}
+            onConfirmerCommande={confirmerCommande}
+            nomCommandeConfirmee={nomCommandeConfirmee}
           />
         </Section>
 
