@@ -76,7 +76,7 @@ const confirmerCommande = (nomClient) => {
 
         <Section titre="Nos produits">
           <BarreRecherche
-            termeRecherche={Recherche}
+            Recherche={Recherche}
             onChange={setRecherche}
           />
 

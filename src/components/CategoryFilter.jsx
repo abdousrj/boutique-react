@@ -5,6 +5,8 @@ const CategoryFilter = ({ categories, categorieActive, onSelect }) => {
     <div className="category-filter" aria-label="Filtrer par catégorie">
       {options.map((category) => {
         const estSelectionnee = categorieActive === category;
+        const nomCategorie =
+          category.charAt(0).toUpperCase() + category.slice(1);
         let className = "category-filter__button";
 
         if (estSelectionnee) {
@@ -19,7 +21,7 @@ const CategoryFilter = ({ categories, categorieActive, onSelect }) => {
             aria-pressed={estSelectionnee}
             onClick={() => onSelect(category)}
           >
-            {category}
+            {nomCategorie}
           </button>
         );
       })}

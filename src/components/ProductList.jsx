@@ -8,7 +8,7 @@ const ProductList = ({
   onBasculerFavori,
 }) => {
   if (products.length === 0) {
-    return <p>Aucun produit trouvé.</p>;
+    return <p>Aucun produit trouvé</p>;
   }
 
   return (

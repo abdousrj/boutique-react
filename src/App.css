@@ -67,7 +67,6 @@ main {
   background: #fff;
   color: #2563eb;
   cursor: pointer;
-  text-transform: lowercase;
 }
 
 .category-filter__button--active {
